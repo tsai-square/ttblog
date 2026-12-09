@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="尼尼們｜TT's blog">
+  <title>尼尼們｜TT's blog</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="site-brand">TT's blog</h1>
+    <p class="site-subtitle">PERSONAL ARCHIVE</p>
+    <nav class="site-nav" aria-label="主要導覽"><a href="../index.html">首頁</a>
+<a href="hao-hanbin.html">彬昊影片專區</a>
+<a href="featured.html">精選貼文</a>
+<a href="ninis.html" aria-current="page">尼尼們</a></nav>
+  </header>
+  
+<main>
+  <h2 class="page-heading">尼尼們</h2>
+  <article class="page-content">
+    <!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --bg-light: #f8f9fa;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: var(--bg-light);
+        }
+          
+   header {
+     background-color: #b6b5c9;
+      color: white;
+      padding: 10px;
+      text-align: center;
+    }
+
+
+        .gallery-wrapper {
+            font-family:
+                "PingFang TC",
+                "Heiti TC",
+                "Microsoft JhengHei",
+                sans-serif;
+            max-width: 1100px;
+            margin: 0 auto;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 標題 */
+        .gallery-title {
+            text-align: center;
+            color: var(--primary-color);
+            margin: 0 0 30px;
+        }
+
+        /* 圖片網格 */
+        .photo-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* 照片卡片 */
+        .photo-item {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .photo-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* 圖片 */
+        .img-container {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            background: #eee;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s;
+        }
+
+        .photo-item:hover .img-container img {
+            transform: scale(1.05);
+        }
+
+        /* 照片資訊 */
+        .photo-details {
+            padding: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .p-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0 0 8px;
+            color: #222;
+        }
+
+        .p-meta {
+            font-size: 0.85rem;
+            color: #777;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        /* 燈箱 */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+            box-sizing: border-box;
+            cursor: zoom-out;
+        }
+
+        .lightbox img {
+            max-width: 95%;
+            max-height: 90vh;
+            border-radius: 5px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        /* 手機 */
+        @media (max-width: 600px) {
+
+            body {
+                padding: 20px 10px;
+            }
+
+            .gallery-title {
+                font-size: 1.5rem;
+                margin-bottom: 20px;
+            }
+
+            .photo-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .img-container {
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="gallery-wrapper">
+
+   <!-- <h1 class="gallery-title">zeroni</h1>-->
+
+    <!-- 照片 -->
+    <div class="photo-grid" id="gallery-root"></div>
+
+</div>
+
+
+<!-- 燈箱 -->
+<div
+    class="lightbox"
+    id="lightbox"
+    onclick="closeLightbox()">
+
+    <img
+        id="lightbox-img"
+        src=""
+        alt="放大圖"
+        onclick="event.stopPropagation()">
+
+</div>
+
+
+<script>
+
+    // =========================
+    // 照片資料
+    // =========================
+
+    const photos = [  
+   
+           {
+            title: "🎓💍",
+            date: "2026-00-00",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg-qk1woz8lDyV5_8mYVQEBKU_upsjC5CBmVyNz1iNOXOKrD_iZTr1p3pbSBSegTY-C30Oj_nfpFFX_TbcWlIY5WlQCECHcRAPKLeKJgKZYp938pBh5pkw3INHRTQl9IQ4YxoJ_C1RxazcLMtNb-qZd-mFeCv3edQy0-xU33RD79WWtBO0UNxzWev54Isw/s1600/IMG_2364.PNG?w=600"
+        },
+   
+       {
+     title: "🌸",
+            date: "2026-00-00",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjd61u_kIQrtVXqWEb0sx40bi2oMXdHnk0oo9B41vLE57E8EThCxkKW7gCryrIJNyaulUxE3BMtIWDjKEJZ8Ds5CAWNxcwx7q-YiEqLsJn8EfP_JDZa2C_AUA5iP3BSpaQCmQwShqjfdUdMMZFSNNK52KiKoTOprdMG2aOSqFU0zUtpx1o4DKzFzar90H0/s1600/IMG_8645.jpg?w=600"
+        }, 
+       {
+     title: "⭐",
+            date: "2026-00-00",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhYHK9xXwRuGfa-99BTdLKiqA5GImUajWDUGEtqgdxI5PfpsR4PaLejQDTnzjvEtkOsfE2RPp7CbjgxXVWDSC_124maYO7j4SixdqD-59SEIA27dYsbqJUM8fhsWtKsCQzMiUf5y2LTUOcw3fMqfsjxTv-RNK9zYcsF-yM8GTtU3W8Fra8lFXO-Ym98tgc/s1600/IMG_4446_jpg.jpg?w=600"
+        }, 
+     
+      {    title: "🍦",
+            date: "2026-00-00",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjU63vQ8wex1Wfdk1VEuyRNJRrFUE3mlZpRqTyE9CmRo2dWWe1t0opgvf8CAAkz0czmdDtiTRVD047jV3bk3Nd04Pt20nZ4HwmiNhWiVboX4sL1uF_Rr_rwDTlpXdr_iTJCQnbcEAD9ctf6kiVzX-6cBnB7_Lve6hmJAiZIugwKDhaLLgeHCtHXNLOCibQ/s1600/IMG_3207.jpg?w=600"
+        }, 
+      {     title: "✈️",
+            date: "2026-00-00",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgoDhtnc8XrHjN7X4VMQzrkSsuc3FKT-98VvQG5r518_gDmBBA_fNkX9uoO9mZMBkP-XLtSP24uGhgtpBHi-3_i3KLvqUsAPvxawLSPIGiKfvo23NsXsgcZEb9HORZOtl9eN0UebG5Gcq_osiw0PVtHWD-1zsZUNMGXJ3ZTvb2hkEpP0UuwCAMhB1QTg7I/s1600/IMG_7585.jpg?w=600"
+        },
+  
+             {
+            title: "💜",
+            date: "2026-00-00",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEihzHKkcQhP2-wSo1pmn479h1nlcItXDVHzCizsaXlq8dDOTHH5bsIWGp6LxpYe6PFynovTIFueL58n4cZBCCCSaMmCEQAMnucH49FdMl1n-9nrNyMiH1i9PegR5B054qKJ5wsnOrZAU3yaPgmjmocCRSfKFRh9pL7Tzl-qcbwpnx6zUeWg_41pMLkNQL4/s1600/image1787123378?w=600"
+        },
+          {
+     title: "🫶",
+            date: "2026-00-00",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhLvPmhxwngj301a-cXSaT5S2mR3sDkPFyvxWC00bC3ipakxaXNJW5YZmY_VKl6nBWtzOxCH3dTWPMdPH4LzYcvOsdOLBT-tC2Pc1InVa2WVpQfALJSnmIqLBG1yZvNJPAsbKeZX3qy5kM7yLCfWDaSRuvnO-yWpHFnJ-CypawAJi1wa-3mCJQ6YlCkAjY/s1600/fxn%202026-04-18%2013164760A20F443F74.jpg?w=600"
+        }, 
+  
+             {
+            title: "02好朋友",
+            date: "2025-00-00",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh1-CJL_E2cQrpcDp8inxVbKrAyOITfJ7F6sTapHOY0DqlKdf54Gkl_EZ6kSo1WZyNXVnO5sQrsHdYWh1cihBoGAEw6SJbe1BX3unhxrS771HP5vYF6h2dTZQgeKVKFUu8du2fA-3MIhq0FLDJjywe9y3nSqeuIfQBZPCVHqwzijAP89eSO0ZZJTQpgUTk/s1600/IMG_9567.jpg?w=600"
+        },
+             {
+            title: "比尼哈尼一起去咖啡廳",
+            date: "2025-00-00",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiJRPke-F3O3HcmNRCR233ogFPkORagqWWF-D7dLSgjKUhEWvU6M2Q5Agahp7_BucWAKKcL8t1Q-OeczveH5rz4vZJs34SHi305mBeOw8fkXbTsoOP1gmsR0u4yUa2bJH8pQdjxfN4cV81xWO3MSp9UfNAmwl1Kan6Br3bi-VSVYm4hDyERDQT0keEwFO8/s1600/IMG_9564.jpg?w=600"
+        },
+             {
+            title: "🎄",
+            date: "2025-00-00",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj1xy19FRLWM6HW00Qcrq2QIeCNLU0w-GwZCny_oaHUCYsCuss7BrLUl1a2rkVOES06DxG24zn6c6fJd6m7Rm81otm-jRrNd2KEyaOhlSApnGEK2aOAExqyEz_66wa9EL2FFvtP86pEaiEfAzLf47i0-yTO4AEYMUYZf6gAPyzyithztgeDnBxlv1YG8ew/s1600/IMG_1101.JPG?w=600"
+        },
+      
+      {
+            title: "GDA",
+            date: "2026-01-10",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhLFO41JCTTCfv_QZs_lBdpr7WrsnU61WiQHnm9k-Oa-zvzxgRZrCW8dDG0McLjlLMmk31CX_4MYMskaOIhgvurcLOo3f3TMe9tJv2JJ6lr3DPeCCs3ADc5WGPnD7t3177pho-XBakXoIoZ_d0pqXgQyoIVPBRpcUTwpcJr76iwgDkoZfm-FPiVYfA1e0I/s1600/IMG_1402.jpg?w=600"
+        },
+       
+      
+      {
+            title: "彩虹站🌈",
+            date: "2025-08-16",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEixitkAlSmwrs5N_wBZ_yXRfgIELoJf8ZbtISFkQzsTc-S9O6r63HyfgB9JYJtH3oCbjttP9v5nUp1fyRBmCuFb8XIFiE2cH4uwHcg5IRTrVPuSP-kwdb2exx0T37yc2uc-Qn_QPrTNEjv-kt8BoBwSdhXmo-3BUSQ72kgpzOPLDxO-oQGRmC9JdFahmJg/s1600/IMG_7076.jpg?w=600"
+        },
+ {
+            title: "🍼",
+            date: "2025-07-05",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjRM3WecYCt-J8ZwkVVSsibnLG-X6-HihfmBd2NHaEHAgsyLCF3tpkwrVeNijMGIJbqSNeMNfBrTKspEYDK8EsE9NG3F6aoptvZZZ9kQm1GitP1SVdia6z3icEu42MMV6VWnLltytf7OH_WYs3wzy7Us3x9qCG8u7WZzBrT8UpO4XdUCqwFrrq9zRMyFo0/s1600/photo-output.jpg?w=600"
+        },      
+      {
+            title: "😘",
+            date: "2025-07-26",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhZ8DQUt6N2AKR6vPuMWbe9-LAduLICX3C5U14ZAF2PcjCw4zLkTDXCzGPcHeKy5z2TxMFN6N4n6pv3oO8PpbQE6No_VL1ZPczGewN4XCF16efWFY3LnAmSqFCZBPtP0SIjz5gIPfym_8vo43qLDGQ1FCqhs4L-15FAdU1S4THE08H6GEw72hdct6FfarQ/s1600/IMG_6294.jpg?w=600"
+        },
+            {
+            title: "<3",
+            date: "2025-07-05",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgekbDP6iEv7xNVUnejVlp9X1i9tMGdwuINbnh4R0t20gzyzqZy_F9TtERitMWbbaxZ4tUwC8sSqirId2XEaeUxB9T2t5UveJXPkjuxi5d0xDpdxl3oyS21BSuS7SvJ9nD6DtMavD3iXRY_MWJCahn-YRzntsON_BUmWdoflGlMcgNmxtpS1nnQa2wU1jQ/s1600/IMG_5602.jpg?w=600"
+        },
+            {
+            title: "HERE&NOW台北場",
+            date: "2025-12-07",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiYRm0f7TuOusoJHEVLXWRmlfNZZYMUAojE1gmnv9w4dhzwrbz_74O_pPEmKJKWgXo7bb8_VEQFvwZLQg_rY9mVrCyIkG7Kelr7FsKy1MKXksaTj8ISZbVVh1i1pVRth8_Vi0jHBvoc9GaAdSCxeafX2x1JZECVjkcu2ye7UwE7pS-TwXWww5Ye8DU1PQA/s1280/IMG_0675.JPG?w=600"
+        },
+            {
+            title: "KTPOP",
+            date: "2025",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjngzr67MrOKJgHhdw7OMv5VbIl3_Y6AAhV3HYIFYfZvrIPbi5RlU191w-UbXgZhWg_uYm2nEODPy5CI0SzV2E8VwbJz7sM1tWxm_tFoK6JqYUxGXR4QyDnmc_YFxRxlxNWnJsqDR5gUrkbqQo8T0Bo26p9sp9hqpkdPYidQJkrxWOncqGRjfzkp7SzOTs/s983/IMG_4615.jpg?w=600"
+        } ,
+      {
+            title: "<3",
+            date: "2025",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/a/AVvXsEhDezzEwmW9mhnxDwJgYX_y9ZRlXGpv2HlB1raLzvzW_EDlONKQ30OWsgOlKv-jEbghBVpZvd6vBUSyy79E9V17G-c--7WBTIJVXx3j6uXz3rzRE3gmeF5RM5LMqtH5ENRaoRHJ_QT7MA5P7N61n5jYxKWmFENgBhkMR1dUWUo_nQ4eHBWVuHSQ-E9z7u4?w=600"
+        }, {
+            title: "可惡🩷與櫻桃🍒",
+            date: "2025",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg7uPa0C_Yp-fHk6thfX8Q6wHox4T0Z_eX8jHoo0R4UVQwFJ9j7V4mjWMYODRmG7qRDOMyiNG-76CEEtNIQRqgmAtOW2DXciWw6aR2OcnsVY9BtWnHm8VsDw7FhRUkH4WhJwqGRndHVFro3ptJEB93tQ3lr7N3eEBFC6tOons48MTFXe1_rw0JJKmU7igA/s16000/%E8%9E%A2%E5%B9%95%E6%93%B7%E5%8F%96%E7%95%AB%E9%9D%A2%202025-06-19%20092825.png?w=600"
+        }, 
+      {
+            title: "💕",
+            date: "2025",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi7joAIbk-Ynhyphenhyphen-IRKbDGR5OiTg8vft2TkrD8HLEFXEik8DCw6So22Y_snJ2tIvL4zGz14FWKVgMbRNxIKc8nW7faoPRKfN8BiCheXFYuz0Fb9NKSfIWvcFf7t7ARTBwMg8A4NLckn8iPBrRw8mQUnGC39NQpyWiEWo_LIYCHOb5FvgoohrjcualtM7x8Y/s417/%E8%9E%A2%E5%B9%95%E6%93%B7%E5%8F%96%E7%95%AB%E9%9D%A2%202025-06-19%20092416.png?w=600"
+        },
+       {
+     title: "🎀",
+            date: "2026-00-00",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEid6vO9NSzMAqWcYnebCv1F2TjS41FpkOW3zHUqGOh4F5HDdb3VRSNc7fI010sAfAc0kAL58Ii4t8Rqzhd2-6JiAlQrY1LZ7wsf0Y_kn396WW6G39TjD79NkCUmXycHjKT77Ez3FZhnI3_9iR4qTK1nRP4NFTjdwN3vFpaJ8I0LcTs6sFUMQOzPlYOoZBE/s1600/B3D348F1-1AA4-422F-B5A4-E8AC8DD0AEEC.jpg?w=600"
+        }, 
+      {
+     title: "❣️",
+            date: "2025-00-00",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgiVw6WllQk2NeaMNWR71YlOaDPfXrRK1-fjALYTvFDN_why1Ga6dNcG-IWJmMCRrzY_E5KoaAK7B-hBGkMBIkHXCUO6gcgMzWlV4xJHw3HVSgISIhPMi_aS2GjX5hTM8wrjHC5frKjdeNrS2fW_QJI3wSG0lHcqaiHNZRlcrrHQNyUEiRrzScmlpbXkf8/s1600/IMG_8514.jpg?w=600"
+        }, 
+      {
+            title: "美酷",
+            date: "2025",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjEqfnlPgGcNQ-5Q1w5n_yx1mCjnZ5-u4t0VeQ2WmwcPxclt2hDJBOWpkilbs9CH2sQ6_L18Vka9NHi18dSm09_tTdA3GqC8WDSPMU9VAONr9-1AM4K7iXX-5GTXlIAIFWubrXyy5IZTrfsqZDKgAeBd_JZTs3NWqeEMmrEWq9q4aypGW4f7w3MnO5vVpg/s16000/IMG_6401.PNG?w=600"
+        },
+       {
+            title: "zerose",
+            date: "2025",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiUlU_z9j1UeTG2_emEOpvfGkOd1uif3WcrxLC73x8MBkdMQhcpLTR70X_cAFvy9PbyEg2G5qOI2QxkdSm0dicFY5wsDjfoGrVCCyulCAD-uV1-XxdOExMXBK8dpzMPsIpO10j0mhzwmeYgLE_pN2uLBQQ2_aVWt3XmN6yE85jeB2P1gjNT5VReMdOdhYs/s16000/%E8%9E%A2%E5%B9%95%E6%93%B7%E5%8F%96%E7%95%AB%E9%9D%A2%202025-06-19%20094148.png?w=600"
+        },
+       {
+            title: "winter",
+            date: "2025",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhvXGVfUV0BdvZLGDyWv_XgIzMZrhjPa_vaTffceZ8myAzqlcpNwuraGo3S3kGNOIJffGmwsraipjYtH3HmQVH5WT0A4mjuHy7XaSIMSSgO8pmeONm-dRM2QGDvvvQZmYyCCcdJwM1fIC2V025eRFTclSTKBq2YKC0d3Rn8qMzBlGKURWmaVPZoB4K8p_U/s16000/fxn%202024-12-24%20235555.495.jpg?w=600"
+        },
+        {
+            title: "그만흐르그...",
+            date: "2025",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhAls8yAkZMv7OR7GIUsnWw5zXc4_fQqJzctS-AkjPcfjYMulgoQk7H6qQ5DCgo0RUsH4w1QRB_f5w6R2nUh8zPn4aLcqquv3pSe5QX2eO65Jw3lymNQUHfDW4vgJ2rk83X13Tyb4HXO3MlwJI7oZwa2ojHjWN-Nvj_qUkUwDyQm4yJii_ihiLvzQCLcls/s16000/9BD24FA5-D644-4AFB-985A-952EBD3E6E5C.jpg?w=600"
+        },
+        {
+            title: "搶錢集團",
+            date: "2025",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhZlgTGR1VctQ6ofadMxX1-Bs_DzfXtRmVtR5HpWTDlvnC9ZqiBhDdKE0_2v7qv_Nx5tWEiO_JozSTAOqqA0_jcOv0erwprah10s9EgWcyufan2ei0pTP90adf11uiZWstMcwBEAxascVP75uqLLnXQRbpYtCvcwM6FIrhJS-j8Gu-gFxqop3_DYSZ0jnc/s16000/%E8%9E%A2%E5%B9%95%E6%93%B7%E5%8F%96%E7%95%AB%E9%9D%A2%202025-06-19%20093545.png?w=600"
+        },
+        {
+            title: "帽T",
+            date: "2025",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgEj_aa6z4VdtclHqhMW6QzWIGd6VcqmqG_bY6c5HGFe09KSTHcb_PQPUZT40s1nQ5VITy9B9sngsH_gvQqo_DqIa8-tWAGyf1ZapctButlXjJ97TocHvEIhr7fHpfjl4q3Bx2ZrlUq90oS7FG1XvL2IcyEAbweMGoGqFyCGZYR-jK-5UaeOQaHu5kShZs/s16000/fxn%202025-04-03%20231551.612.jpg?w=600"
+        },
+        {
+            title: "水果裝",
+            date: "2025",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjVXgLhd8TM7cz7QF1K_QSSVEv6lp5Cj69drzHF5_8dTZiaiGMdUCv7WVisf8ex8Lc0z6xFt8ZV6muRXQG77n8nHOkWjkhzCZ9JzApKQTcHdJ7-4vNjX8S3JwVjrsrmKVn-JGaZIgM0iU0buxLx88bBNPLdVzu4e7xUIuJA8mrKKiAddbPP6dHvWMWnA4E/s16000/fxn%202025-06-02%20230501.638.jpg?w=600"
+        },
+        {
+            title: "水果裝(迷你版)",
+            date: "2025",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPY-c8M1d9iOk6SPriLB2X0r-qrfEUY8vpMUkfK4nNTwnMqFdj0F381TLvwwXOrhTWJOUkWGjqYTXRT3tKowhBCA0mlxWU0Oe3xMLLKfyw2QfG19M-mnNC8XeVZTa1-XKSauyOIkXqxrhF4kGA0sC9IT_zUJrAH8PxxFcLUHseBwzA4cR3XJKKosipTMw/s16000/fxn%202025-05-04%20195809.494.jpg?w=600"
+        },
+              {
+            title: "🐻‍❄️",
+            date: "2025",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjXF_wXen2b2G2N02VNwDWv0EaLv9wR-mQjK1KvxFqd_Dqcie_vyW25S0QnEc2_GzdWaqdOTf0mbkLBTqyvuq1G6HA_js01SJzaPMuvbdWnfZdQ0qD9iGww7BHiBYae2ONOVylP_XMgPAnN-2VvKfoJfN9qRb22zilgLzkLLgx2BSnNh6W0R3ywWnkf8JE/s16000/%E8%9E%A2%E5%B9%95%E6%93%B7%E5%8F%96%E7%95%AB%E9%9D%A2%202025-06-19%20093640.png?w=600"
+        },
+              {
+            title: "🎀",
+            date: "2025",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhNMUVL2cbRrG3YQYJTwgRoRNAvnoRJjaofFrFvXY8k8McCflIQadMm9KokFiFEDwjC0eMMmxmuDvnVM24psxKFeJt_zdYTYj6XC-gC2jVoHP_bToeALbFRM1Gw5ST9neaIsAZB0mZj_QrCm2gCEN9NIPWoRDX45rGpoEIbSdOlndTn8sPYDheSToqll2M/s16000/%E8%9E%A2%E5%B9%95%E6%93%B7%E5%8F%96%E7%95%AB%E9%9D%A2%202025-06-19%20094114.png?w=600"
+        },
+              {
+            title: "🍓",
+            date: "2025",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjT0TgpSHkq97PPJgpR-1lb4agGIEG7f7ZRJZhSaWgWeAWUqyKEYgH30VDT4uTkPTBkvfLLGOsFg5DbZil-deU368uSx8mRFe6gKAGR3HB6wex3-DYJlJAhArqvLLUawNWSn_77orku5mCgSwxN3QSjPRfrSkBbKFTqaJJZGfscXxuxlG36UFX89UqEby0/s16000/%E8%9E%A2%E5%B9%95%E6%93%B7%E5%8F%96%E7%95%AB%E9%9D%A2%202025-06-19%20093205.png?w=600"
+        }, {
+            title: "牡蠣家族🦪",
+            date: "2025",
+            author: "TT",
+            url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgRLP0nuiESp4jkBc5NXwuJCy_k9wovzjnSk9t6tAeSJTH_l2uWuyDDHX8meLtn6yC2LubPngQsOiE_BykHM70Wsebujdfy6mwJ4UwDTtLkOcxQXKYGgQk_v3m7IKDuD5UPloTaSGbe6kpdoZM0heGnQFwYPjGKu4m3YLAoa5UANhGje_-UqB_iwKErFB0/s16000/fxn%202025-06-08%20004055.407.jpg?w=600"
+        }
+    ];
+
+
+    // =========================
+    // 顯示所有照片
+    // =========================
+
+    function renderGallery() {
+
+        const root =
+            document.getElementById("gallery-root");
+
+        root.innerHTML = "";
+
+
+        // 沒有照片
+        if (photos.length === 0) {
+
+            root.innerHTML = `
+                <div style="
+                    grid-column: 1 / -1;
+                    text-align: center;
+                    padding: 50px;
+                    color: #999;
+                ">
+                    目前沒有照片
+                </div>
+            `;
+
+            return;
+        }
+
+
+        // 建立照片卡片
+        photos.forEach(photo => {
+
+            const card =
+                document.createElement("div");
+
+            card.className = "photo-item";
+
+            card.onclick = function () {
+                openLightbox(photo.url);
+            };
+
+
+            card.innerHTML = `
+                <div class="img-container">
+
+                    <img
+                        src="${photo.url}"
+                        alt="${photo.title}"
+                        loading="lazy">
+
+                </div>
+
+                <div class="photo-details">
+
+                    <p class="p-title">
+                        ${photo.title}
+                    </p>
+
+                    <div class="p-meta">
+                        <span>${photo.author}</span>
+                        <span>${photo.date}</span>
+                    </div>
+
+                </div>
+            `;
+
+
+            root.appendChild(card);
+
+        });
+    }
+
+
+    // =========================
+    // 開啟燈箱
+    // =========================
+
+    function openLightbox(url) {
+
+        const lightbox =
+            document.getElementById("lightbox");
+
+        const image =
+            document.getElementById("lightbox-img");
+
+
+        image.src = url;
+
+        lightbox.style.display = "flex";
+    }
+
+
+    // =========================
+    // 關閉燈箱
+    // =========================
+
+    function closeLightbox() {
+
+        const lightbox =
+            document.getElementById("lightbox");
+
+        const image =
+            document.getElementById("lightbox-img");
+
+
+        lightbox.style.display = "none";
+
+        image.src = "";
+    }
+
+
+    // =========================
+    // 啟動
+    // =========================
+
+    window.addEventListener(
+        "DOMContentLoaded",
+        renderGallery
+    );
+
+</script>
+
+</body>
+</html>
+  </article>
+</main>
+
+  <footer class="site-footer">© TT's blog</footer>
+  <button class="back-top" type="button" aria-label="回到頂端">↑</button>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>
