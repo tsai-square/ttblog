@@ -4,7 +4,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI","微軟正黑體","Noto Sans TC",sans-serif;line-height:1.75}
 a{color:inherit}
-.site-header{background:var(--lavender);color:#fff;padding:28px 18px 18px;text-align:center}
+.site-header{background:var(--lavender);color:#fff;padding:25px 15px 18px;text-align:center}
 .site-brand{margin:0;font-size:clamp(24px,4vw,34px);font-weight:700;letter-spacing:.06em}
 .site-subtitle{margin:4px 0 18px;font-size:12px;opacity:.9;letter-spacing:.12em}
 .site-nav{display:flex;justify-content:center;align-items:center;gap:8px 26px;flex-wrap:wrap}
