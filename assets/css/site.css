@@ -39,7 +39,7 @@ main{width:min(1080px,calc(100% - 36px));margin:42px auto 70px}
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 30px;
+    gap: 24px;
 }
 
 .main-navbar a {
