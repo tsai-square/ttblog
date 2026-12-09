@@ -1,0 +1,1237 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="🎻하오 한빈🧊｜TT's blog">
+  <title>🎻하오 한빈🧊｜TT's blog</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="site-brand">TT's blog</h1>
+    <p class="site-subtitle">PERSONAL ARCHIVE</p>
+    <nav class="site-nav" aria-label="主要導覽"><a href="../index.html">首頁</a>
+<a href="hao-hanbin.html" aria-current="page">彬昊影片專區</a>
+<a href="featured.html">精選貼文</a>
+<a href="ninis.html">尼尼們</a></nav>
+  </header>
+  
+<main>
+  <h2 class="page-heading">🎻하오 한빈🧊</h2>
+  <article class="page-content">
+    <!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>🎻하오 한빈🧊</title>
+
+  <style>
+    body {
+      font-family: "Segoe UI", "微軟正黑體", sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+
+    header {
+      background-color: #b6b5c9;
+      color: white;
+      padding: 10px;
+      text-align: center;
+    }
+
+    /* 頂部提示 */
+    .notice {
+      text-align: center;
+      color: #7b5aa6;
+      font-style: italic;
+      font-size: 12px;
+      margin: 20px 0;
+    }
+
+    /* =========================
+       年份區域
+    ========================= */
+
+    .year-section {
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 0 20px;
+    }
+
+    /* 年份標題 */
+    .year-title {
+      background-color: #b6b5c9;
+      color: white;
+
+      padding: 14px 18px;
+
+      border-radius: 10px;
+
+      cursor: pointer;
+
+      font-size: 20px;
+      font-weight: bold;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      user-select: none;
+
+      transition:
+        background-color 0.2s ease,
+        border-radius 0.2s ease;
+    }
+
+    .year-title:hover {
+      background-color: #a5a4b9;
+    }
+
+    /* 展開時年份標題 */
+    .year-section.open .year-title {
+      border-radius: 10px 10px 0 0;
+    }
+
+    /* ＋號 */
+    .year-icon {
+      font-size: 24px;
+      line-height: 1;
+
+      transition: transform 0.25s ease;
+    }
+
+    /* 展開後 ＋ 旋轉成 × */
+    .year-section.open .year-icon {
+      transform: rotate(45deg);
+    }
+
+    /* =========================
+       年份內容
+    ========================= */
+
+    .year-content {
+      display: none;
+
+      padding: 20px 0 5px;
+    }
+
+    .year-section.open .year-content {
+      display: block;
+    }
+
+    /* =========================
+       影片區域
+    ========================= */
+
+    .video-box {
+      position: relative;
+
+      width: 100%;
+
+      aspect-ratio: 16 / 9;
+
+      overflow: hidden;
+
+      margin-bottom: 30px;
+
+      background: #000;
+
+      cursor: pointer;
+
+      border-radius: 8px;
+
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    /* YouTube 縮圖 */
+    .video-thumbnail {
+      position: absolute;
+
+      left: 50%;
+      top: 50%;
+
+      width: 100%;
+      height: 100%;
+
+      transform: translate(-50%, -50%);
+
+      object-fit: cover;
+      object-position: center center;
+
+      display: block;
+    }
+
+    /* YouTube 播放器 */
+    .video-box iframe {
+      position: absolute;
+
+      left: 0;
+      top: 0;
+
+      width: 100%;
+      height: 100%;
+
+      border: none;
+    }
+
+    /* =========================
+       X / Twitter
+    ========================= */
+
+    .twitter-box {
+      background: #fff;
+
+      border-radius: 8px;
+
+      padding: 10px;
+
+      margin-bottom: 30px;
+
+      overflow: hidden;
+    }
+    
+.instagram-box {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto 30px;
+  padding: 10px;
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 8px;
+
+  /* 不要把超出的 Instagram 內容裁掉 */
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  display: flex;
+  justify-content: center;
+}
+
+/* Instagram 原始區塊 */
+.instagram-box .instagram-media {
+  width: 100% !important;
+  max-width: 540px !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+}
+
+/* Instagram 載入後產生的 iframe */
+.instagram-box iframe {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* 手機 */
+@media screen and (max-width: 600px) {
+  .instagram-box {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .instagram-box .instagram-media {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .instagram-box iframe {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+}
+
+    
+    /* =========================
+       Footer
+    ========================= */
+
+    footer {
+      text-align: center;
+
+      padding: 20px;
+
+      color: #363535;
+
+      font-size: 14px;
+    }
+
+    /* =========================
+       手機版
+    ========================= */
+
+    @media (max-width: 600px) {
+
+      .year-section {
+        padding: 0 12px;
+
+        margin: 15px auto;
+      }
+
+      .year-title {
+        font-size: 18px;
+
+        padding: 13px 15px;
+      }
+
+      .year-icon {
+        font-size: 22px;
+      }
+
+      .year-content {
+        padding-top: 15px;
+      }
+
+      .video-box {
+        margin-bottom: 20px;
+
+        border-radius: 6px;
+      }
+    }
+  </style>
+</head>
+
+
+<body>
+
+  <!-- =========================
+       提示
+  ========================= -->
+
+  <div class="notice">
+    p.s. 點擊年份即可展開／收合，點擊縮圖即可觀看影片
+  </div>
+
+
+  <!-- =========================================================
+       2022
+  ========================================================== -->
+
+  <section class="year-section">
+
+    <div class="year-title">
+      <span>💕 2022 年</span>
+      <span class="year-icon">＋</span>
+    </div>
+
+    <div class="year-content">
+
+      <!-- bp雙人大C舞台 2022年12月29日 -->
+
+      <div class="video-box" data-video-id="Mjr47ikehQE">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/Mjr47ikehQE/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+    </div>
+     
+  </section>
+
+
+  <!-- =========================================================
+       2023
+  ========================================================== -->
+
+  <section class="year-section">
+
+    <div class="year-title">
+      <span>🧊 2023 年</span>
+      <span class="year-icon">＋</span>
+    </div>
+
+    <div class="year-content">
+
+      <!-- bp雙人shorts 2023年2月14日 -->
+
+      <div class="video-box" data-video-id="5yKBclUgO18">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/5yKBclUgO18/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <!-- 剛出道的雙人challenge 2023年4月29日 -->
+
+      <div class="video-box" data-video-id="K-87CeVIjSM">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/K-87CeVIjSM/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <div class="video-box" data-video-id="UatEVkHl4lc">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/UatEVkHl4lc/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+    <!--  2023年5月13日-->
+	<div class="instagram-box"> 
+  <blockquote class="instagram-media"
+    data-instgrm-permalink="https://www.instagram.com/reel/CsL5OABpNgF/"
+    data-instgrm-version="14">
+  </blockquote> 
+</div>
+
+
+      <!-- ASMR 2023年7月8日 -->
+
+      <div class="video-box" data-video-id="goRkrO0YNn8">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/goRkrO0YNn8/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+     <!--loopy  2023年7月25日 -->
+       <div class="video-box" data-video-id="kBJ8BLCQ3Yg">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/kBJ8BLCQ3Yg/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+      
+      <!-- 李茂珍 昊 2023年11月7日 -->
+
+      <div class="video-box" data-video-id="sY-FELfd7XE">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/sY-FELfd7XE/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <!-- 巴黎vlog 2023年11月16日 -->
+
+      <div class="video-box" data-video-id="_vyToQAdbJQ">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/_vyToQAdbJQ/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <!-- melting point challenge 2023年12月5日 -->
+
+      <div class="video-box" data-video-id="cZDHqMYpCbo">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/cZDHqMYpCbo/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+      
+            <!--  2023年12月16日-->
+	<div class="instagram-box"> 
+  <blockquote class="instagram-media"
+    data-instgrm-permalink="https://www.instagram.com/reel/C05p-grJjQ0/"
+    data-instgrm-version="14">
+  </blockquote> 
+</div>
+
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================================================
+       2024
+  ========================================================== -->
+
+  <section class="year-section">
+
+    <div class="year-title">
+      <span>🎻 2024 年</span>
+      <span class="year-icon">＋</span>
+    </div>
+
+    <div class="year-content">
+ 
+      <!-- water 2024年1月23日 -->
+
+      <div class="video-box" data-video-id="KfU1IMDw5vA">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/KfU1IMDw5vA/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <!-- 雙人氣球 2024年2月5日 -->
+
+      <div class="video-box" data-video-id="qcvF07EmLTc">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/qcvF07EmLTc/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <!-- 昊 I WANNA KNOW mcd shorts 2024年2月1日 -->
+
+      <div class="video-box" data-video-id="0mIpY7o_mtw">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/0mIpY7o_mtw/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <!-- I WANNA KNOW challenge 2024年2月9日 -->
+
+      <div class="video-box" data-video-id="ypm3vp0LtLs">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/ypm3vp0LtLs/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <div class="video-box" data-video-id="KM9COBu4TB8">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/KM9COBu4TB8/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <!-- 昊 I WANNA KNOW mcd ZE_pisode 2024年2月20日 -->
+
+      <div class="video-box" data-video-id="miXf2y_xJB8">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/miXf2y_xJB8/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <!-- 生氣challenge 2024年2月19日 -->
+
+      <div class="video-box" data-video-id="WWcUl8vvxzY">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/WWcUl8vvxzY/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <div class="video-box" data-video-id="m8ZNe9yUBH8">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/m8ZNe9yUBH8/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+      <!-- 20240420-->
+	<div class="instagram-box"> 
+  <blockquote
+    class="instagram-media"
+    data-instgrm-permalink="https://www.instagram.com/reel/C5_GjnvJ02i/"
+    data-instgrm-version="14">
+  </blockquote> 
+</div>
+      
+      
+      <!-- 李茂珍 彬 2024年5月14日 -->
+
+      <div class="video-box" data-video-id="BQZaoVitDuo">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/BQZaoVitDuo/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <!-- naughty節目shorts 2024年5月31日 -->
+
+      <div class="video-box" data-video-id="sWaPcKkmUB8">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/sWaPcKkmUB8/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <!-- naughty節目 2024年5月31日 -->
+
+      <div class="video-box" data-video-id="_HBNLyKEjh4">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/_HBNLyKEjh4/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <!-- naughty 練習室ver 2024年6月5日 -->
+
+      <div class="twitter-box">
+
+        <blockquote
+          class="twitter-tweet"
+          data-media-max-width="560">
+
+          <p lang="ko" dir="ltr">
+
+            _💌
+            <br><br>
+
+            🎻하오&한빈🧊
+            <br>
+
+            Naughty 연습영상
+            <br>
+
+            앞으로도 제로즈한테 다양한 모습 많이 보여줄게요!
+
+            <a href="https://x.com/hashtag/SUNGHANBIN?src=hash&ref_src=twsrc%5Etfw">
+              #SUNGHANBIN
+            </a>
+
+            <a href="https://x.com/hashtag/%EC%84%B1%ED%95%9C%EB%B9%88?src=hash&ref_src=twsrc%5Etfw">
+              #성한빈
+            </a>
+
+            <a href="https://x.com/hashtag/ZHANGHAO?src=hash&ref_src=twsrc%5Etfw">
+              #ZHANGHAO
+            </a>
+
+            <a href="https://x.com/hashtag/%EC%9E%A5%ED%95%98%EC%98%A4?src=hash&ref_src=twsrc%5Etfw">
+              #장하오
+            </a>
+
+            <a href="https://x.com/hashtag/ZEROBASEONE?src=hash&ref_src=twsrc%5Etfw">
+              #ZEROBASEONE
+            </a>
+
+            <a href="https://x.com/hashtag/ZB1?src=hash&ref_src=twsrc%5Etfw">
+              #ZB1
+            </a>
+
+            <a href="https://x.com/hashtag/%EC%A0%9C%EB%A1%9C%EB%B2%A0%EC%9D%B4%EC%8A%A4%EC%9B%90?src=hash&ref_src=twsrc%5Etfw">
+              #제로베이스원
+            </a>
+
+            <a href="https://t.co/80TETwgWiN">
+              pic.twitter.com/80TETwgWiN
+            </a>
+
+          </p>
+
+          —
+
+          ZEROBASEONE
+
+          <a href="https://x.com/ZB1_official/status/1798202555144781960?ref_src=twsrc%5Etfw">
+            June 5, 2024
+          </a>
+
+        </blockquote>
+
+      </div>
+
+
+      <!-- good so bad challenge 2024年8月27日 -->
+
+      <div class="video-box" data-video-id="gPNIj9QbjrE">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/gPNIj9QbjrE/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <!-- W KOREA 2024年10月14日 -->
+
+      <div class="video-box" data-video-id="Nt-hnT7Vraw">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/Nt-hnT7Vraw/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <div class="video-box" data-video-id="lLdosyrsmtA">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/lLdosyrsmtA/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <!-- 彬嚇昊 2024年10月23日 -->
+
+      <div class="video-box" data-video-id="YQkHtAh2rEg">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/YQkHtAh2rEg/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================================================
+       2025
+  ========================================================== -->
+
+  <section class="year-section">
+
+    <div class="year-title">
+      <span>🐹 2025 年</span>
+      <span class="year-icon">＋</span>
+    </div>
+
+    <div class="year-content">
+
+
+      <!-- salon drip 2025年2月25日 -->
+
+      <div class="video-box" data-video-id="WD0ed39wfJM">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/WD0ed39wfJM/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <div class="video-box" data-video-id="vwJhy6lCRBA">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/vwJhy6lCRBA/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <div class="video-box" data-video-id="Zb3jCl3RcbA">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/Zb3jCl3RcbA/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <!-- 宿舍綜藝 2025年5月8日 -->
+
+      <div class="video-box" data-video-id="8YjtjcGGIGI">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/8YjtjcGGIGI/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <!-- bp2主題曲shorts 2025年6月9日 -->
+
+      <div class="video-box" data-video-id="scnddByyp4o">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/scnddByyp4o/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+      
+      <!-- Concept Film ORDINARY ver. 2025年8月9日-->
+	<div class="instagram-box"> 
+  <blockquote class="instagram-media"
+    data-instgrm-permalink="https://www.instagram.com/reel/DNI3i4CJm8u/"
+    data-instgrm-version="14">
+  </blockquote> 
+</div>
+
+
+      <!-- never say never ZB1_more 2025年8月25日 -->
+
+      <div class="video-box" data-video-id="2JG0NkITDvM">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/2JG0NkITDvM/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+      
+ <!-- color pick 2026年9月4日 -->
+
+      <div class="video-box" data-video-id="U76xNilTMx8">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/U76xNilTMx8/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <!-- NEVER SAY NEVER 雙人開箱專輯 ZB1_more 2025年9月5日 -->
+
+      <div class="video-box" data-video-id="oOOMSHostHw">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/oOOMSHostHw/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+ 
+
+      <!-- NSN 雙人卡復刻 2025年9月9日 -->
+
+      <div class="video-box" data-video-id="Vr3lUIhlyok">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/Vr3lUIhlyok/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <!-- M COUNTDOWN 250821 雙人MC 2025年9月9日 -->
+
+      <div class="video-box" data-video-id="nQaZc8GNG2c">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/nQaZc8GNG2c/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <!-- MCD雙人MC ZE_pisode 2025年9月13日 -->
+
+      <div class="video-box" data-video-id="9c2p7JVKDFw">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/9c2p7JVKDFw/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <!-- MCD雙人MC FanCam 2025年10月4日 -->
+
+      <div class="video-box" data-video-id="7xL0bQ7OEWU">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/7xL0bQ7OEWU/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <!-- 雙人mc challenge -->
+
+      <div class="video-box" data-video-id="S47NRYqeH-Y">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/S47NRYqeH-Y/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <div class="video-box" data-video-id="2WL0JVrgqdQ">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/2WL0JVrgqdQ/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <div class="video-box" data-video-id="mx_7qyDC6Yc">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/mx_7qyDC6Yc/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <div class="video-box" data-video-id="hWtk660lzZE">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/hWtk660lzZE/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <div class="video-box" data-video-id="cyPyG_klNCg">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/cyPyG_klNCg/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <div class="video-box" data-video-id="VAOlv6ZqEDI">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/VAOlv6ZqEDI/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <div class="video-box" data-video-id="XaFdejbyIcg">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/XaFdejbyIcg/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <!-- 抓塑膠袋 2025年10月19日 -->
+
+      <div class="video-box" data-video-id="q7nf8Kk-VqQ">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/q7nf8Kk-VqQ/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <!-- 日本便利商店 2025年10月29日 -->
+
+      <div class="video-box" data-video-id="ZU8z8lMx8Xs">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/ZU8z8lMx8Xs/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+          <!-- one more time 2025年12月4日 -->
+	<div class="instagram-box"> 
+  <blockquote class="instagram-media"
+    data-instgrm-permalink="https://www.instagram.com/reel/DR0-DO6iWZQ/"
+    data-instgrm-version="14">
+  </blockquote> 
+</div> 
+  <!-- 動物園 2025年12月7日-->
+	<div class="instagram-box"> 
+  <blockquote class="instagram-media"
+    data-instgrm-permalink="https://www.instagram.com/reel/DR9o-JqiZd0/"
+    data-instgrm-version="14">
+  </blockquote> 
+</div>
+      
+    </div>
+ 
+    
+
+  </section>
+
+
+  <!-- =========================================================
+       2026
+  ========================================================== -->
+
+  <section class="year-section">
+
+    <div class="year-title">
+      <span>🦝 2026 年</span>
+      <span class="year-icon">＋</span>
+    </div>
+
+    <div class="year-content">
+
+
+      <!-- 金唱片better 2026年1月11日 -->
+
+      <div class="video-box" data-video-id="DEEVaS--YpM">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/DEEVaS--YpM/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+
+
+      <div class="video-box" data-video-id="gU4XQbp-JzM">
+
+        <img
+          class="video-thumbnail"
+          src="https://i.ytimg.com/vi/gU4XQbp-JzM/hqdefault.jpg"
+          alt="YouTube影片"
+          loading="lazy">
+
+      </div>
+	<div class="instagram-box"> 
+  <blockquote
+    class="instagram-media"
+    data-instgrm-permalink="https://www.instagram.com/reel/DTfmR07Cdf0/"
+    data-instgrm-version="14">
+  </blockquote> 
+      
+      
+    </div>
+    
+    
+</div>
+
+
+  </section>
+
+
+  <!-- =========================
+       Footer
+  ========================= -->
+
+  <footer>
+  </footer>
+
+
+  <!-- =========================================================
+       JavaScript
+  ========================================================== -->
+
+ <script>
+
+  /* =========================================
+     年份摺疊
+  ========================================= */
+
+  document.querySelectorAll(".year-title").forEach(function(title) {
+
+    title.addEventListener("click", function() {
+
+      const section = title.closest(".year-section");
+
+      section.classList.toggle("open");
+
+    });
+
+  });
+
+
+  /* =========================================
+     YouTube
+     只有「被點擊的影片」才建立 iframe
+  ========================================= */
+
+  document.querySelectorAll(".video-box").forEach(function(videoBox) {
+
+    videoBox.addEventListener("click", function(event) {
+
+      /* 防止點影片時觸發其他 click */
+      event.stopPropagation();
+
+
+      /* 如果這支影片已經載入，就不再建立 */
+      if (videoBox.querySelector("iframe")) {
+        return;
+      }
+
+
+      /* 取得這一支影片自己的 ID */
+      const videoId = videoBox.dataset.videoId;
+
+
+      /* 沒有 ID 就不處理 */
+      if (!videoId) {
+        return;
+      }
+
+
+      /* 建立 iframe */
+      const iframe = document.createElement("iframe");
+
+
+      iframe.src =
+        "https://www.youtube-nocookie.com/embed/" +
+        encodeURIComponent(videoId) +
+        "?autoplay=1&rel=0";
+
+
+      iframe.title = "YouTube video player";
+
+
+      iframe.loading = "eager";
+
+
+      iframe.setAttribute("allowfullscreen", "");
+
+
+      iframe.setAttribute(
+        "allow",
+        "autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      );
+
+
+      /* 
+         只有「這一個被點擊的 videoBox」
+         會被替換成 iframe
+      */
+
+      videoBox.replaceChildren(iframe);
+
+    });
+
+  });
+
+</script>
+
+
+  <!-- X / Twitter Widget -->
+
+  <script
+    async
+    src="https://platform.x.com/widgets.js"
+    charset="utf-8">
+  </script>
+  
+<!-- Instagram Widget -->
+
+<script
+  async
+  src="https://www.instagram.com/embed.js">
+</script>
+  
+</body>
+</html>
+
+  </article>
+</main>
+
+  <footer class="site-footer">© TT's blog</footer>
+  <button class="back-top" type="button" aria-label="回到頂端">↑</button>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>
