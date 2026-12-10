@@ -1,29 +1,10 @@
 
-:root {
-    --lavender: #b6b5c9;
-    --ink: #333;
-    --muted: #777;
-    --paper: #f4f4f4;
-    --card: #fff;
-    --line: rgba(40,40,55,.10);
-    --shadow: 0 10px 32px rgba(32,28,55,.08);
-}
 
-* {
-    box-sizing: border-box;
-}
 
 html {
     scroll-behavior: smooth;
 }
 
-body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: "Segoe UI", "微軟正黑體", "Noto Sans TC", sans-serif;
-    line-height: 1.75;
-}
 
 a {
     color: inherit;
@@ -78,8 +59,8 @@ a {
 
 /* Main Content */
 main {
-    width: min(1080px, calc(100% - 36px));
-    margin: 42px auto 70px;
+    width: min(var(--content-width), calc(100% - 36px));
+    margin: var(--page-gap) auto 70px;
 }
 
 .page-heading {
@@ -89,14 +70,8 @@ main {
     font-weight: 650;
     letter-spacing: .04em;
 }
+.page-content { width: 100%; margin-inline: auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: var(--content-padding); box-shadow: var(--shadow); overflow: hidden; }
 
-.page-content {
-    background: var(--card);
-    border-radius: 16px;
-    padding: clamp(18px, 4vw, 42px);
-    box-shadow: var(--shadow);
-    overflow: hidden;
-}
 
 .page-content img {
     max-width: 100%;
@@ -127,7 +102,7 @@ main {
     border-radius: 14px;
     overflow: hidden;
     text-decoration: none;
-    box-shadow: 0 4px 16px rgba(32,28,55,.04);
+    box-shadow: var(--shadow-soft);
     transition: box-shadow .2s;
 }
 
@@ -200,9 +175,491 @@ main {
         width: calc(100% - 22px);
         margin: 26px auto 46px;
     }
+.page-content { width: 100%; margin-inline: auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: var(--content-padding); box-shadow: var(--shadow); overflow: hidden; }
 
+}
+
+
+/* ===== Page-specific components (all page styles live here) ===== */
+/* ===== pages/featured.html ===== */
+.embed-frame { max-width: 400px; margin: 22px auto; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-soft); }
+
+.page-content iframe { max-width: 100%; border: 0; }
+
+
+/* ===== pages/hao-hanbin.html ===== */
+
+
+    /* 頂部提示 */
+    .notice {
+      text-align: center;
+      color: #7b5aa6;
+      font-style: italic;
+      font-size: 12px;
+      margin: 20px 0;
+    }
+
+    /* =========================
+       年份區域
+    ========================= */
+
+    .year-section {
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 0 20px;
+    }
+
+    /* 年份標題 */
+    .year-title {
+      background-color: #b6b5c9;
+      color: white;
+
+      padding: 14px 18px;
+
+      border-radius: 10px;
+
+      cursor: pointer;
+
+      font-size: 20px;
+      font-weight: bold;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      user-select: none;
+
+      transition:
+        background-color 0.2s ease,
+        border-radius 0.2s ease;
+    }
+
+    .year-title:hover {
+      background-color: #a5a4b9;
+    }
+
+    /* 展開時年份標題 */
+    .year-section.open .year-title {
+      border-radius: 10px 10px 0 0;
+    }
+
+    /* ＋號 */
+    .year-icon {
+      font-size: 24px;
+      line-height: 1;
+
+      transition: transform 0.25s ease;
+    }
+
+    /* 展開後 ＋ 旋轉成 × */
+    .year-section.open .year-icon {
+      transform: rotate(45deg);
+    }
+
+    /* =========================
+       年份內容
+    ========================= */
+
+    .year-content {
+      display: none;
+
+      padding: 20px 0 5px;
+    }
+
+    .year-section.open .year-content {
+      display: block;
+    }
+
+    /* =========================
+       影片區域
+    ========================= */
+
+    .video-box {
+      position: relative;
+
+      width: 100%;
+
+      aspect-ratio: 16 / 9;
+
+      overflow: hidden;
+
+      margin-bottom: 30px;
+
+      background: #000;
+
+      cursor: pointer;
+
+      border-radius: 8px;
+
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    /* YouTube 縮圖 */
+    .video-thumbnail {
+      position: absolute;
+
+      left: 50%;
+      top: 50%;
+
+      width: 100%;
+      height: 100%;
+
+      transform: translate(-50%, -50%);
+
+      object-fit: cover;
+      object-position: center center;
+
+      display: block;
+    }
+
+    /* YouTube 播放器 */
+    .video-box iframe {
+      position: absolute;
+
+      left: 0;
+      top: 0;
+
+      width: 100%;
+      height: 100%;
+
+      border: none;
+    }
+
+    /* =========================
+       X / Twitter
+    ========================= */
+
+    .twitter-box {
+      background: #fff;
+
+      border-radius: 8px;
+
+      padding: 10px;
+
+      margin-bottom: 30px;
+
+      overflow: hidden;
+    }
+    
+.instagram-box {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto 30px;
+  padding: 10px;
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 8px;
+
+  /* 不要把超出的 Instagram 內容裁掉 */
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  display: flex;
+  justify-content: center;
+}
+
+/* Instagram 原始區塊 */
+.instagram-box .instagram-media {
+  width: 100% !important;
+  max-width: 540px !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+}
+
+/* Instagram 載入後產生的 iframe */
+.instagram-box iframe {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* 手機 */
+@media screen and (max-width: 600px) {
+  .instagram-box {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .instagram-box .instagram-media {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .instagram-box iframe {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+}
+
+    
+    /* =========================
+       Footer
+    ========================= */
+
+
+    /* =========================
+       手機版
+    ========================= */
+
+    @media (max-width: 600px) {
+
+      .year-section {
+        padding: 0 12px;
+
+        margin: 15px auto;
+      }
+
+      .year-title {
+        font-size: 18px;
+
+        padding: 13px 15px;
+      }
+
+      .year-icon {
+        font-size: 22px;
+      }
+
+      .year-content {
+        padding-top: 15px;
+      }
+
+      .video-box {
+        margin-bottom: 20px;
+
+        border-radius: 6px;
+      }
+    }
+
+/* ===== pages/ninis.html ===== */
+.gallery-wrapper { max-width: none; margin: 0; color: var(--ink); }
+
+
+        /* 標題 */
+.gallery-title { color: var(--ink); }
+
+
+        /* 圖片網格 */
+        .photo-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* 照片卡片 */
+        .photo-item {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .photo-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* 圖片 */
+        .img-container {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            background: #eee;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s;
+        }
+
+        .photo-item:hover .img-container img {
+            transform: scale(1.05);
+        }
+
+        /* 照片資訊 */
+        .photo-details {
+            padding: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .p-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0 0 8px;
+            color: #222;
+        }
+
+        .p-meta {
+            font-size: 0.85rem;
+            color: #777;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        /* 燈箱 */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+            box-sizing: border-box;
+            cursor: zoom-out;
+        }
+
+        .lightbox img {
+            max-width: 95%;
+            max-height: 90vh;
+            border-radius: 5px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        /* 手機 */
+        @media (max-width: 600px) {
+.gallery-title { color: var(--ink); }
+
+
+            .photo-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .img-container {
+                height: 220px;
+            }
+        }
+
+/* ===== pages/songs.html ===== */
+.lyrics-sheet { width: 100%; max-width: none; margin: 0; padding: 0; background: transparent; border-radius: 0; box-shadow: none; }
+
+
+    .song-section {
+      column-span: all;
+      margin: 0 0 18px;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .song-section > summary {
+      padding: 12px 16px;
+      cursor: pointer;
+      background: #f8f9fa;
+      color: #333;
+      font-weight: 700;
+    }
+    .song-content {
+      padding: 18px 16px;
+      column-count: 2;
+      column-gap: 48px;
+      column-rule: 1px solid #eee;
+    }
+    .song-title {
+      margin: 0 0 14px;
+      padding: 0 0 7px;
+      color: #333;
+      font-size: 18px;
+      font-weight: 700;
+      border-bottom: 1px solid #e5e5e5;
+      break-after: avoid;
+      column-span: all;
+    }
+    .lyric {
+      margin: 0 0 5px;
+      font-size: 14px;
+      line-height: 1.75;
+      break-inside: avoid;
+      overflow-wrap: anywhere;
+    }
+    .lyric.blank { min-height: 12px; margin-bottom: 7px; }
+    .highlight-yellow {
+      background: #c3ebfa;
+      color: inherit;
+      padding: 0 2px;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    @media (max-width: 700px) {
+.lyrics-sheet { width: 100%; max-width: none; margin: 0; padding: 0; background: transparent; border-radius: 0; box-shadow: none; }
+
+
+      .song-content {
+        column-count: 1;
+        column-rule: 0;
+      }
+    }
+    @media print {
+.lyrics-sheet { width: 100%; max-width: none; margin: 0; padding: 0; background: transparent; border-radius: 0; box-shadow: none; }
+
+
+    }
+
+/* Shared page layout normalization */
+main {
+    width: min(var(--content-width), calc(100% - 36px));
+    margin: var(--page-gap) auto 70px;
+}
+.page-content { width: 100%; margin-inline: auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: var(--content-padding); box-shadow: var(--shadow); overflow: hidden; }
+
+
+/* The lyrics page uses the shared page-content frame, not a second card. */
+.lyrics-sheet { width: 100%; max-width: none; margin: 0; padding: 0; background: transparent; border-radius: 0; box-shadow: none; }
+
+
+
+/* Gallery content follows the same shared page width and text color. */
+.gallery-wrapper { max-width: none; margin: 0; color: var(--ink); }
+.gallery-title { color: var(--ink); }
+
+
+/* Embedded social posts keep their provider-required inline formatting. */
+.embed-frame { max-width: 400px; margin: 22px auto; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-soft); }
+
+.page-content iframe {
+    max-width: 100%;
+    border: 0;
+}
+
+/* Consistent responsive spacing on every page. */
+@media (max-width: 600px) {
+    main {
+        width: calc(100% - 22px);
+        margin: 26px auto 46px;
+    }
+.page-content { width: 100%; margin-inline: auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: var(--content-padding); box-shadow: var(--shadow); overflow: hidden; }
+.lyrics-sheet { width: 100%; max-width: none; margin: 0; padding: 0; background: transparent; border-radius: 0; box-shadow: none; }
+
+
+}
+
+
+/* Unified responsive page spacing */
+@media (max-width: 600px) {
+    main {
+        width: calc(100% - 22px);
+        margin: 26px auto 46px;
+    }
     .page-content {
         padding: 16px;
         border-radius: 12px;
     }
+    .lyrics-sheet { padding: 0; }
 }
