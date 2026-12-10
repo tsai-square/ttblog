@@ -1,3 +1,16 @@
+:root {
+  --lavender: #b6b5c9;
+  --ink: #333333;
+  --muted: #777783;
+  --paper: #f4f4f7;
+  --card: #ffffff;
+  --line: rgba(40, 40, 55, .10);
+  --shadow: 0 10px 32px rgba(32, 28, 55, .08);
+  --shadow-soft: 0 4px 16px rgba(32, 28, 55, .06);
+  --content-width: 1080px;
+  --page-gap: 42px;
+  --content-padding: 28px;
+}
 
 
 
@@ -396,9 +409,6 @@ main {
   }
 }
 
-}
-
-    
     /* =========================
        Footer
     ========================= */
@@ -662,4 +672,85 @@ main {
         border-radius: 12px;
     }
     .lyrics-sheet { padding: 0; }
+}
+
+/* ===== Global visual repair and responsive consistency ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+  line-height: 1.7;
+}
+.site-header {
+  width: 100%;
+  background: linear-gradient(135deg, #aaa9c0 0%, #c5c3d4 100%);
+  color: #fff;
+  padding: 30px 20px 20px;
+  box-shadow: 0 3px 16px rgba(38, 34, 60, .08);
+}
+.site-brand { margin: 0; font-size: clamp(28px, 4vw, 36px); letter-spacing: .08em; }
+.site-subtitle { margin: 4px 0 18px; letter-spacing: .16em; }
+.site-nav { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:8px 26px; }
+.site-nav a {
+  display:inline-block; padding:7px 3px; color:#fff; text-decoration:none;
+  font-size:14px; font-weight:600; border-bottom:1px solid transparent;
+  transition: opacity .2s ease, border-color .2s ease;
+}
+.site-nav a:hover, .site-nav a[aria-current="page"] { border-color:#fff; opacity:.82; }
+main {
+  width:min(var(--content-width), calc(100% - 40px));
+  margin:42px auto 64px;
+}
+.page-heading {
+  text-align:center; margin:0 0 28px; color:var(--ink);
+  font-size:clamp(24px, 3vw, 32px); letter-spacing:.04em;
+}
+.page-content {
+  width:100%; margin:0 auto; padding:var(--content-padding);
+  background:var(--card); border:1px solid var(--line);
+  border-radius:16px; box-shadow:var(--shadow); overflow:hidden;
+}
+.page-content img { max-width:100%; height:auto; }
+.page-content iframe { max-width:100%; border:0; }
+.page-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:22px; }
+.page-card {
+  display:block; color:inherit; background:#fff; border:1px solid var(--line);
+  border-radius:14px; overflow:hidden; text-decoration:none;
+  box-shadow:var(--shadow-soft); transition:box-shadow .2s ease;
+}
+.page-card:hover { box-shadow:0 8px 24px rgba(32,28,55,.10); }
+.page-card-body { padding:22px; text-align:center; }
+.embed-frame { width:100%; max-width:540px; margin:22px auto; }
+.year-section { max-width:800px; margin:20px auto; }
+.video-box { max-width:100%; }
+.gallery-wrapper { width:100%; }
+.photo-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr)); gap:22px; }
+.photo-item { transform:none !important; transition:box-shadow .25s ease; }
+.photo-item:hover { transform:none !important; box-shadow:0 8px 24px rgba(32,28,55,.12); }
+.img-container img { transition:transform .35s ease; }
+.photo-item:hover .img-container img { transform:scale(1.045); }
+.lyrics-sheet { width:100%; }
+.song-section { border:1px solid var(--line); border-radius:12px; }
+.song-section > summary { background:#f0eff5; padding:14px 18px; }
+.song-content { line-height:1.8; }
+.site-footer { color:var(--muted); text-align:center; padding:24px 16px; font-size:12px; }
+.back-top {
+  position:fixed; right:20px; bottom:20px; z-index:20;
+  width:44px; height:44px; border:0; border-radius:50%;
+  background:var(--lavender); color:#fff; font-size:20px;
+  box-shadow:0 5px 16px rgba(32,28,55,.18); cursor:pointer;
+}
+@media (max-width:700px) {
+  .site-header { padding:24px 14px 16px; }
+  .site-nav { gap:5px 15px; }
+  .site-nav a { font-size:13px; }
+  main { width:calc(100% - 24px); margin:28px auto 44px; }
+  .page-content { padding:16px; border-radius:12px; }
+  .page-grid { grid-template-columns:1fr; gap:16px; }
+  .photo-grid { grid-template-columns:1fr; gap:18px; }
+  .song-content { column-count:1; column-rule:0; }
 }
