@@ -945,3 +945,29 @@ body.nav-open #navbar-container .site-nav {
   transform: translateX(0);
   visibility: visible;
 }
+
+
+/* ===== Crochet comments ===== */
+.crochet-page { max-width: 900px; margin-inline: auto; }
+.shop-link-space { min-height: 145px; display: grid; place-items: center; margin: 0 auto 34px; padding: 22px; border: 1px dashed rgba(80,75,105,.28); border-radius: 14px; background: rgba(182,181,201,.08); color: var(--muted); }
+.shop-link-placeholder { font-size: 14px; letter-spacing: .04em; }
+.comments-section { max-width: 760px; margin: 0 auto; }
+.comments-title { margin: 0 0 10px; color: var(--ink); font-size: 22px; text-align: center; }
+.comments-hint, .comment-policy { color: var(--muted); font-size: 13px; line-height: 1.7; }
+.comment-form { display: grid; gap: 10px; margin: 22px 0 28px; }
+.comment-form label { font-size: 14px; font-weight: 650; }
+.comment-form input, .comment-form textarea { width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: inherit; }
+.comment-form input:focus, .comment-form textarea:focus { outline: 2px solid rgba(182,181,201,.55); border-color: var(--lavender); }
+.comment-policy { margin: 0; }
+.comment-form-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.comment-submit { border: 0; border-radius: 999px; padding: 10px 22px; background: var(--lavender); color: #fff; font-weight: 650; cursor: pointer; }
+.comment-submit:disabled { opacity: .55; cursor: wait; }
+.comment-status { color: #527653; font-size: 13px; }
+.comment-status.is-error { color: #b33a45; }
+.comments-list { display: grid; gap: 12px; }
+.comment-item { padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.comment-account { margin: 0 0 8px; font-weight: 700; color: var(--ink); }
+.comment-body { margin: 0 0 10px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.comment-time { color: var(--muted); font-size: 12px; }
+.comments-empty { color: var(--muted); text-align: center; font-size: 14px; }
+@media (max-width: 600px) { .shop-link-space { min-height: 110px; margin-bottom: 26px; } .comment-form-actions { align-items: flex-start; flex-direction: column; } .comment-submit { align-self: flex-end; } }

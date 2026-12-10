@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Crochet｜TT's blog">
+  <title>Crochet｜TT's blog</title>
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261210-crochet1">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="site-brand">TT's blog</h1>
+    <p class="site-subtitle">PERSONAL ARCHIVE</p>
+    <div id="navbar-container"></div>
+  </header>
+  <main>
+    <h2 class="page-heading">Crochet</h2>
+    <article class="page-content crochet-page">
+      <section class="shop-link-space" aria-label="賣場連結預留區">
+        <div class="shop-link-placeholder">賣場連結預留區</div>
+      </section>
+
+      <section class="comments-section" aria-labelledby="comments-title">
+        <h3 id="comments-title" class="comments-title">留言</h3>
+        <p class="comments-hint">請填寫 IG／Threads 帳號及留言內容。相同帳號可以重複留言。</p>
+        <form id="comment-form" class="comment-form">
+          <label for="social-account">IG／Threads 帳號 <span aria-hidden="true">*</span></label>
+          <input id="social-account" name="social_account" type="text" maxlength="50"
+                 placeholder="@你的帳號" autocomplete="username" required>
+          <label for="comment-content">留言內容 <span aria-hidden="true">*</span></label>
+          <textarea id="comment-content" name="content" rows="4" maxlength="1000"
+                    placeholder="留下友善的留言（最多 1000 字）" required></textarea>
+          <p class="comment-policy">禁止資安攻擊、威脅、騷擾及人身攻擊內容。</p>
+          <div class="comment-form-actions">
+            <span id="comment-status" class="comment-status" role="status" aria-live="polite"></span>
+            <button type="submit" class="comment-submit">送出留言</button>
+          </div>
+        </form>
+        <div id="comments-list" class="comments-list" aria-live="polite">
+          <p class="comments-empty">留言載入中…</p>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer">© TT's blog</footer>
+  <button class="back-top" type="button" aria-label="回到頂端">↑</button>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/navbar.js?v=20261210-crochet1"></script>
+  <script src="../assets/js/crochet-comments.js"></script>
+</body>
+</html>
