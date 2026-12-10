@@ -2,8 +2,8 @@
 -- Run this script in Supabase SQL Editor.
 create table if not exists public.crochet_comments (
   id uuid primary key default gen_random_uuid(),
-  social_account text not null check (char_length(trim(social_account)) between 2 and 50),
-  content text not null check (char_length(trim(content)) between 1 and 1000),
+  social_account text not null check (char_length(trim(social_account)) between 1 and 50),
+  content text not null check (char_length(trim(content)) between 1 and 150),
   created_at timestamptz not null default now()
 );
 
@@ -19,8 +19,8 @@ drop policy if exists "Anyone can add crochet comments" on public.crochet_commen
 create policy "Anyone can add crochet comments"
 on public.crochet_comments for insert to anon, authenticated
 with check (
-  char_length(trim(social_account)) between 2 and 50
-  and char_length(trim(content)) between 1 and 1000
+  char_length(trim(social_account)) between 1 and 50
+  and char_length(trim(content)) between 1 and 150
 );
 
 create or replace function public.moderate_crochet_comment()
@@ -40,8 +40,8 @@ begin
     raise exception '留言含有不允許的攻擊、威脅或人身攻擊內容，請修改後再送出。';
   end if;
 
-  if char_length(new.content) < 1 or char_length(new.content) > 1000 then
-    raise exception '留言長度需為 1 至 1000 字。';
+  if char_length(new.content) < 1 or char_length(new.content) > 150 then
+    raise exception '留言長度需為 1 至 150 字。';
   end if;
   return new;
 end;
