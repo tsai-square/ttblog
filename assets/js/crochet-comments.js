@@ -63,7 +63,7 @@
         return;
       }
       if (BLOCKED.some(function (pattern) { return pattern.test(content); })) {
-        showStatus('留言含有不允許的攻擊或人身攻擊內容，請修改後再送出。', true);
+        showStatus('留言含有不允許的內容，請修改後再送出。', true);
         return;
       }
       submit.disabled = true;
@@ -72,7 +72,7 @@
       submit.disabled = false;
       if (error) {
         showStatus(error.message && /不允許|攻擊|人身/i.test(error.message)
-          ? error.message : '留言送出失敗，請稍後再試。請確認 Supabase SQL 設定已完成。', true);
+          ? error.message : '留言送出失敗，請稍後再試。', true);
         return;
       }
       form.reset();
