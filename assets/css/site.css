@@ -548,8 +548,8 @@ main {
 
 
             .photo-grid {
-                grid-template-columns: 1fr;
-                gap: 18px;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 10px;
             }
 
             .img-container {
@@ -909,4 +909,39 @@ body.nav-open { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .site-nav, .nav-backdrop, .nav-toggle span { transition: none; }
+}
+
+
+/* ===== Final navigation and gallery overrides (2026-12-10) ===== */
+/* Keep the mobile gallery at three columns even if older page rules remain above. */
+@media (max-width: 700px) {
+  .photo-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .photo-grid .img-container {
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+  }
+}
+/* The sidebar is the only visible navigation presentation. */
+#navbar-container .site-nav {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 1102;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  width: min(290px, 82vw);
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  transform: translateX(-105%);
+  visibility: hidden;
+}
+body.nav-open #navbar-container .site-nav {
+  transform: translateX(0);
+  visibility: visible;
 }
