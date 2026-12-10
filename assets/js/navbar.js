@@ -13,7 +13,7 @@
         { text: '尼尼們', url: 'pages/ninis.html' },
         { text: '歌曲應援', url: 'pages/songs.html' },
         { text: '精選貼文', url: 'pages/featured.html' },
-        { text: 'Crochet', url: 'pages/crochet.html' }
+        { text: 'Crochet', url: 'pages/crochet.html' },
     ];
 
     document.addEventListener('DOMContentLoaded', function () {
