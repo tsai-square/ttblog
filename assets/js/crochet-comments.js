@@ -59,7 +59,7 @@
       const account = form.elements.social_account.value.trim();
       const content = form.elements.content.value.trim();
       if (!account || !content) {
-        showStatus('IG／Threads 帳號和留言內容都必須填寫。', true);
+        showStatus('IG／Threads／暱稱和留言內容都必須填寫。', true);
         return;
       }
       if (BLOCKED.some(function (pattern) { return pattern.test(content); })) {
