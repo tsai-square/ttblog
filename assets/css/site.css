@@ -1141,3 +1141,11 @@ body.nav-open #navbar-container .site-nav {
   .crochet-panel-summary { min-height: 52px; padding: 13px 15px; font-size: 16px; }
   .crochet-panel-content { padding: 14px; }
 }
+
+
+/* Match the shop-link block width to the two Crochet panels. */
+.shop-link-space {
+  width: 100%;
+  max-width: 760px;
+  box-sizing: border-box;
+}
