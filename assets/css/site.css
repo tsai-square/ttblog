@@ -1037,3 +1037,50 @@ body.nav-open #navbar-container .site-nav {
   .customer-gallery-summary { padding: 13px 15px; font-size: 16px; }
   .customer-gallery-content { padding: 14px; }
 }
+
+
+/* ===== Crochet collapsible wish comments ===== */
+.comments-collapsible-section {
+  max-width: 760px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+}
+.comments-collapsible-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 20px;
+  background: rgba(182,181,201,.16);
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.comments-collapsible-summary::-webkit-details-marker { display: none; }
+.comments-collapsible-icon {
+  flex: 0 0 auto;
+  color: #77758f;
+  font-size: 24px;
+  line-height: 1;
+  transition: transform .25s ease;
+}
+.comments-collapsible-section[open] .comments-collapsible-icon {
+  transform: rotate(45deg);
+}
+.comments-collapsible-section .comments-section {
+  max-width: none;
+  padding: 20px;
+}
+.comments-collapsible-section .comments-title {
+  display: none;
+}
+@media (max-width: 600px) {
+  .comments-collapsible-summary { padding: 13px 15px; font-size: 16px; }
+  .comments-collapsible-section .comments-section { padding: 14px; }
+}
