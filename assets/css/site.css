@@ -971,3 +971,68 @@ body.nav-open #navbar-container .site-nav {
 .comment-time { color: var(--muted); font-size: 12px; }
 .comments-empty { color: var(--muted); text-align: center; font-size: 14px; }
 @media (max-width: 600px) { .shop-link-space { min-height: 110px; margin-bottom: 26px; } .comment-form-actions { align-items: flex-start; flex-direction: column; } .comment-submit { align-self: flex-end; } }
+
+
+/* ===== Crochet customer gallery ===== */
+.customer-gallery-section {
+  max-width: 760px;
+  margin: 0 auto 34px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+}
+.customer-gallery-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  background: rgba(182,181,201,.16);
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.customer-gallery-summary::-webkit-details-marker { display: none; }
+.customer-gallery-icon {
+  display: inline-grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--lavender);
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  transition: transform .2s ease;
+}
+.customer-gallery-section[open] .customer-gallery-icon { transform: rotate(45deg); }
+.customer-gallery-content { padding: 20px; }
+.customer-gallery-placeholder {
+  min-height: 130px;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  border: 1px dashed rgba(80,75,105,.28);
+  border-radius: 10px;
+  background: rgba(182,181,201,.06);
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+.customer-gallery-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 18px;
+  border-radius: 10px;
+}
+.customer-gallery-content iframe { max-width: 100%; }
+@media (max-width: 600px) {
+  .customer-gallery-section { margin-bottom: 26px; }
+  .customer-gallery-summary { padding: 14px 16px; font-size: 16px; }
+  .customer-gallery-content { padding: 14px; }
+}
