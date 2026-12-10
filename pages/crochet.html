@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Crochet｜TT's blog">
   <title>鉤織娃衣｜TT's blog</title>
-  <link rel="stylesheet" href="../assets/css/site.css?v=20261210-crochet-gallery">
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261210-crochet-panels">
 </head>
 <body>
   <header class="site-header">
@@ -27,12 +27,12 @@
       </section>
 
        
-      <details class="customer-gallery-section">
-        <summary class="customer-gallery-summary">
+      <details class="crochet-panel">
+        <summary class="crochet-panel-summary">
           <span>客戶返圖</span>
-          <span class="customer-gallery-icon" aria-hidden="true">＋</span>
+          <span class="crochet-panel-icon" aria-hidden="true">＋</span>
         </summary>
-        <div class="customer-gallery-content">
+        <div class="crochet-panel-content customer-gallery-content">
           <!-- 客戶返圖放置區：可貼上 Threads 官方提供的嵌入程式碼（blockquote 與 embed.js），或放入圖片。 -->
           <!-- Threads 範例：將官方提供的 blockquote 貼在此處，並確認頁面有載入 Threads 官方 embed.js。 -->
           <!-- 圖片範例：<img src="../assets/images/crochet/customer01.jpg" alt="客戶作品返圖"> -->
@@ -40,31 +40,33 @@
         </div>
       </details>
 
-      <details class="comments-collapsible-section">
-        <summary class="comments-collapsible-summary">
+      <details class="crochet-panel">
+        <summary class="crochet-panel-summary">
           <span>許願留言</span>
-          <span class="comments-collapsible-icon" aria-hidden="true">＋</span>
+          <span class="crochet-panel-icon" aria-hidden="true">＋</span>
         </summary>
-        <section class="comments-section" aria-labelledby="comments-title">
-        <h3 id="comments-title" class="comments-title">許願留言</h3>
-                <p class="comments-hint">請填寫ପ꒰⑅•ᴗ•｡꒱໊♡</p>
-                <form id="comment-form" class="comment-form">
-                  <label for="social-account">IG／Threads 帳號／暱稱 <span aria-hidden="true">*</span></label>
-                  <input id="social-account" name="social_account" type="text" maxlength="50"
-                         placeholder="至少兩個字元" autocomplete="username" required>
-                  <label for="comment-content">留言內容 <span aria-hidden="true">*</span></label>
-                  <textarea id="comment-content" name="content" rows="4" maxlength="150"
-                            placeholder="留下友善的留言（最多 150 字）" required></textarea>
-                  <p class="comment-policy">禁止留言無關內容。</p>
-                  <div class="comment-form-actions">
-                    <span id="comment-status" class="comment-status" role="status" aria-live="polite"></span>
-                    <button type="submit" class="comment-submit">送出留言</button>
-                  </div>
-                </form>
-                <div id="comments-list" class="comments-list" aria-live="polite">
-                  <p class="comments-empty">留言載入中…</p>
-                </div>
-        </section>
+        <div class="crochet-panel-content">
+          <section class="comments-section" aria-labelledby="comments-title">
+            <h3 id="comments-title" class="comments-title">許願留言</h3>
+            <p class="comments-hint">請填寫ପ꒰⑅•ᴗ•｡꒱໊♡</p>
+            <form id="comment-form" class="comment-form">
+              <label for="social-account">IG／Threads 帳號／暱稱 <span aria-hidden="true">*</span></label>
+              <input id="social-account" name="social_account" type="text" maxlength="50"
+                     placeholder="至少兩個字元" autocomplete="username" required>
+              <label for="comment-content">留言內容 <span aria-hidden="true">*</span></label>
+              <textarea id="comment-content" name="content" rows="4" maxlength="150"
+                        placeholder="留下友善的留言（最多 150 字）" required></textarea>
+              <p class="comment-policy">禁止留言無關內容。</p>
+              <div class="comment-form-actions">
+                <span id="comment-status" class="comment-status" role="status" aria-live="polite"></span>
+                <button type="submit" class="comment-submit">送出留言</button>
+              </div>
+            </form>
+            <div id="comments-list" class="comments-list" aria-live="polite">
+              <p class="comments-empty">留言載入中…</p>
+            </div>
+          </section>
+        </div>
       </details>
     </article>
   </main>
