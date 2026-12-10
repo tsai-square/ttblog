@@ -971,3 +971,69 @@ body.nav-open #navbar-container .site-nav {
 .comment-time { color: var(--muted); font-size: 12px; }
 .comments-empty { color: var(--muted); text-align: center; font-size: 14px; }
 @media (max-width: 600px) { .shop-link-space { min-height: 110px; margin-bottom: 26px; } .comment-form-actions { align-items: flex-start; flex-direction: column; } .comment-submit { align-self: flex-end; } }
+
+
+/* ===== Crochet customer gallery ===== */
+.customer-gallery-section {
+  max-width: 760px;
+  margin: 0 auto 30px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+}
+.customer-gallery-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 20px;
+  background: rgba(182,181,201,.16);
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.customer-gallery-summary::-webkit-details-marker { display: none; }
+.customer-gallery-icon {
+  flex: 0 0 auto;
+  color: #77758f;
+  font-size: 24px;
+  line-height: 1;
+  transition: transform .25s ease;
+}
+.customer-gallery-section[open] .customer-gallery-icon {
+  transform: rotate(45deg);
+}
+.customer-gallery-content {
+  padding: 20px;
+  text-align: center;
+}
+.customer-gallery-content img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 16px;
+  border-radius: 10px;
+}
+.customer-gallery-content iframe {
+  max-width: 100%;
+}
+.customer-gallery-placeholder {
+  display: grid;
+  min-height: 130px;
+  place-items: center;
+  padding: 20px;
+  border: 1px dashed rgba(80,75,105,.28);
+  border-radius: 10px;
+  color: var(--muted);
+  background: rgba(182,181,201,.06);
+  font-size: 14px;
+}
+@media (max-width: 600px) {
+  .customer-gallery-summary { padding: 13px 15px; font-size: 16px; }
+  .customer-gallery-content { padding: 14px; }
+}
