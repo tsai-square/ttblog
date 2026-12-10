@@ -962,7 +962,7 @@ body.nav-open #navbar-container .site-nav {
 .comment-form-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .comment-submit { border: 0; border-radius: 999px; padding: 10px 22px; background: var(--lavender); color: #fff; font-weight: 650; cursor: pointer; }
 .comment-submit:disabled { opacity: .55; cursor: wait; }
-.comment-status { color: #527653; font-size: 13px; }
+.comment-status { color: #615e8c; font-size: 13px; }
 .comment-status.is-error { color: #b33a45; }
 .comments-list { display: grid; gap: 12px; }
 .comment-item { padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
