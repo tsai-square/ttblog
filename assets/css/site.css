@@ -949,7 +949,7 @@ body.nav-open #navbar-container .site-nav {
 
 /* ===== Crochet comments ===== */
 .crochet-page { max-width: 900px; margin-inline: auto; }
-.shop-link-space { min-height: 145px; display: grid; place-items: center; margin: 0 auto 34px; padding: 22px; border: 1px dashed rgba(80,75,105,.28); border-radius: 14px; background: rgba(182,181,201,.08); color: var(--muted); }
+.shop-link-space { min-height: 40px; display: grid; place-items: center; margin: 0 auto 34px; padding: 22px; border: 1px dashed rgba(80,75,105,.28); border-radius: 14px; background: rgba(182,181,201,.08); color: var(--muted); }
 .shop-link-placeholder { font-size: 14px; letter-spacing: .04em; }
 .comments-section { max-width: 760px; margin: 0 auto; }
 .comments-title { margin: 0 0 10px; color: var(--ink); font-size: 22px; text-align: center; }
