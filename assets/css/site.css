@@ -601,7 +601,7 @@ main {
     }
     .lyric.blank { min-height: 12px; margin-bottom: 7px; }
     .highlight-yellow {
-      background: #c3ebfa;
+      background: #b6b5c9;
       color: inherit;
       padding: 0 2px;
       -webkit-box-decoration-break: clone;
