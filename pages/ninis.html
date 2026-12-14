@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="尼尼們｜TT's blog">
-  <title>尼尼們｜TT's blog</title>
+  <meta name="description" content="娃娃們｜TT's blog">
+  <title>娃娃們｜TT's blog</title>
   <link rel="stylesheet" href="../assets/css/site.css?v=20261210-2">
 
   <style>
@@ -18,55 +18,131 @@
     .ninis-carousel-stage {
       position: relative;
       width: 100%;
-      height: clamp(290px, 42vw, 430px);
+      height: clamp(330px, 46vw, 490px);
       overflow: hidden;
       isolation: isolate;
+      perspective: 1100px;
+      perspective-origin: 50% 48%;
     }
     .ninis-carousel-card {
+      --px: 50%;
+      --py: 50%;
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
+      --tilt-power: 0;
       position: absolute;
       top: 50%;
       left: 50%;
-      display: block;
+      display: flex;
+      flex-direction: column;
       width: clamp(190px, 29vw, 310px);
       aspect-ratio: 4 / 5;
       padding: 0;
       overflow: hidden;
-      border: 0;
-      border-radius: 18px;
-      background: #fff;
-      box-shadow: 0 14px 38px rgba(30, 25, 45, .18);
+      border: 1px solid rgba(255,255,255,.72);
+      border-radius: 19px;
+      background: linear-gradient(145deg, #fff, #f3f0f8);
+      box-shadow: 0 16px 42px rgba(30, 25, 45, .2);
       cursor: pointer;
       transform-origin: center center;
+      transform-style: preserve-3d;
       transition:
         transform .6s ease-in-out,
         opacity .6s ease-in-out,
         filter .6s ease-in-out,
         box-shadow .6s ease-in-out;
       will-change: transform, opacity;
+      isolation: isolate;
+    }
+    .ninis-carousel-card.is-tilting {
+      transition:
+        transform .12s ease-out,
+        opacity .6s ease-in-out,
+        filter .6s ease-in-out,
+        box-shadow .2s ease;
     }
     .ninis-carousel-card img {
+      position: relative;
+      z-index: 0;
       display: block;
       width: 100%;
-      height: calc(100% - 42px);
+      height: calc(100% - 66px);
+      flex: 1 1 auto;
+      min-height: 0;
       object-fit: cover;
       background: #eee;
+      pointer-events: none;
+    }
+    .ninis-card-footer {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      min-height: 66px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 15px;
+      background: linear-gradient(135deg, rgba(255,255,255,.98), rgba(246,243,251,.98));
+      color: #333;
+      text-align: left;
     }
     .ninis-carousel-caption {
-      display: flex;
-      height: 42px;
-      align-items: center;
-      justify-content: center;
-      padding: 0 12px;
+      min-width: 0;
+      overflow: hidden;
       color: #333;
       font-size: 14px;
-      line-height: 1.3;
+      font-weight: 600;
+      line-height: 1.35;
       white-space: nowrap;
-      overflow: hidden;
       text-overflow: ellipsis;
     }
+    .ninis-card-number {
+      flex: 0 0 auto;
+      color: #8d879e;
+      font-size: 11px;
+      letter-spacing: .12em;
+      font-variant-numeric: tabular-nums;
+    }
+    .ninis-card-holo,
+    .ninis-card-glare {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+    .ninis-card-holo {
+      opacity: calc(var(--tilt-power) * .78);
+      background:
+        repeating-linear-gradient(
+          115deg,
+          rgba(255, 70, 170, .24) 0%,
+          rgba(255, 70, 170, .24) 3%,
+          rgba(80, 220, 255, .24) 5%,
+          rgba(180, 120, 255, .26) 7%,
+          rgba(255, 225, 120, .22) 9%,
+          rgba(255, 70, 170, .24) 12%
+        );
+      background-size: 220% 220%;
+      background-position: var(--px) var(--py);
+      mix-blend-mode: color-dodge;
+      transition: opacity .25s ease;
+    }
+    .ninis-card-glare {
+      opacity: calc(var(--tilt-power) * .72);
+      background:
+        radial-gradient(
+          circle at var(--px) var(--py),
+          rgba(255,255,255,.72) 0%,
+          rgba(255,255,255,.28) 14%,
+          rgba(255,255,255,.08) 34%,
+          transparent 62%
+        );
+      mix-blend-mode: overlay;
+      transition: opacity .25s ease;
+    }
     .ninis-carousel-card.is-active {
-      box-shadow: 0 18px 48px rgba(30, 25, 45, .25);
-      cursor: zoom-in;
+      box-shadow: 0 22px 55px rgba(30, 25, 45, .27);
     }
     .ninis-carousel-controls {
       display: flex;
@@ -119,7 +195,7 @@
     }
     @media (max-width: 600px) {
       .ninis-carousel { margin-bottom: 30px; }
-      .ninis-carousel-stage { height: 320px; }
+      .ninis-carousel-stage { height: 340px; }
       .ninis-carousel-card { width: min(62vw, 250px); }
       .ninis-carousel-controls { gap: 12px; }
       .ninis-carousel-dots { gap: 5px; }
@@ -140,10 +216,10 @@
   </header>
   
 <main>
-  <h2 class="page-heading">尼尼們</h2>
+  <h2 class="page-heading">娃娃們</h2>
   <article class="page-content">
 
-  <section class="ninis-carousel" aria-label="尼尼們照片輪播">
+  <section class="ninis-carousel" aria-label="娃娃們照片輪播">
     <div class="ninis-carousel-stage" id="ninis-carousel-stage"></div>
     <div class="ninis-carousel-controls">
       <button class="ninis-carousel-arrow" type="button" id="ninis-carousel-prev" aria-label="上一張">‹</button>
@@ -152,12 +228,7 @@
     </div>
   </section>
 
-    
-
-
-
-
-
+     
 <div class="gallery-wrapper">
 
    <!-- <h1 class="gallery-title">zeroni</h1>-->
@@ -166,22 +237,6 @@
     <div class="photo-grid" id="gallery-root"></div>
 
 </div>
-
-
-<!-- 燈箱 -->
-<div
-    class="lightbox"
-    id="lightbox"
-    onclick="closeLightbox()">
-
-    <img
-        id="lightbox-img"
-        src=""
-        alt="放大圖"
-        onclick="event.stopPropagation()">
-
-</div>
-
 
 <script>
 
@@ -440,17 +495,55 @@
             image.alt = photo.title;
             image.loading = index < 3 ? "eager" : "lazy";
 
+            const footer = document.createElement("span");
+            footer.className = "ninis-card-footer";
+
             const caption = document.createElement("span");
             caption.className = "ninis-carousel-caption";
             caption.textContent = photo.title;
 
-            card.append(image, caption);
+            const number = document.createElement("span");
+            number.className = "ninis-card-number";
+            number.textContent = `NO. ${String(index + 1).padStart(2, "0")}`;
+
+            footer.append(caption, number);
+
+            const holo = document.createElement("span");
+            holo.className = "ninis-card-holo";
+            const glare = document.createElement("span");
+            glare.className = "ninis-card-glare";
+
+            card.append(image, footer, holo, glare);
+
+            // 側邊卡片可點選切換；中央卡片不再開啟放大燈箱。
             card.addEventListener("click", () => {
-                if (index === carouselIndex) {
-                    openLightbox(photo.url);
-                } else {
-                    setCarouselIndex(index);
-                }
+                if (index !== carouselIndex) setCarouselIndex(index);
+            });
+
+            // 依游標在卡片上的相對位置計算 3D 傾斜與全息箔反光。
+            card.addEventListener("mousemove", event => {
+                const rect = card.getBoundingClientRect();
+                const px = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+                const py = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+                const rotateY = (px - .5) * 26;
+                const rotateX = (.5 - py) * 26;
+                const power = Math.min(1, Math.sqrt(rotateX * rotateX + rotateY * rotateY) / 18);
+
+                card.style.setProperty("--px", `${(px * 100).toFixed(1)}%`);
+                card.style.setProperty("--py", `${(py * 100).toFixed(1)}%`);
+                card.style.setProperty("--tilt-x", `${rotateX.toFixed(2)}deg`);
+                card.style.setProperty("--tilt-y", `${rotateY.toFixed(2)}deg`);
+                card.style.setProperty("--tilt-power", power.toFixed(2));
+                card.classList.add("is-tilting");
+            });
+
+            card.addEventListener("mouseleave", () => {
+                card.style.setProperty("--px", "50%");
+                card.style.setProperty("--py", "50%");
+                card.style.setProperty("--tilt-x", "0deg");
+                card.style.setProperty("--tilt-y", "0deg");
+                card.style.setProperty("--tilt-power", "0");
+                card.classList.remove("is-tilting");
             });
             stage.appendChild(card);
 
@@ -480,7 +573,7 @@
                             absDistance === 1 ? 0.72 :
                             absDistance === 2 ? 0.38 : 0;
             card.style.transform =
-                `translate(-50%, -50%) translateX(${distance * 68}%) scale(${scale})`;
+                `translate(-50%, -50%) translateX(${distance * 68}%) scale(${scale}) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg))`;
             card.style.opacity = opacity;
             card.style.zIndex = String(100 - absDistance);
             card.style.pointerEvents = absDistance <= 2 ? "auto" : "none";
@@ -584,10 +677,6 @@
 
             card.className = "photo-item";
 
-            card.onclick = function () {
-                openLightbox(photo.url);
-            };
-
 
             card.innerHTML = `
                 <div class="img-container">
@@ -618,47 +707,7 @@
 
         });
     }
-
-
-    // =========================
-    // 開啟燈箱
-    // =========================
-
-    function openLightbox(url) {
-
-        const lightbox =
-            document.getElementById("lightbox");
-
-        const image =
-            document.getElementById("lightbox-img");
-
-
-        image.src = url;
-
-        lightbox.style.display = "flex";
-    }
-
-
-    // =========================
-    // 關閉燈箱
-    // =========================
-
-    function closeLightbox() {
-
-        const lightbox =
-            document.getElementById("lightbox");
-
-        const image =
-            document.getElementById("lightbox-img");
-
-
-        lightbox.style.display = "none";
-
-        image.src = "";
-    }
-
-
-    // =========================
+// =========================
     // 啟動
     // =========================
 
@@ -668,9 +717,7 @@
     });
 
 </script>
-
-
-
+ 
   </article>
 </main>
 
