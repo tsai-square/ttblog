@@ -787,7 +787,7 @@ main {
   position: fixed;
   top: 22px;
   left: 22px;
-  z-index: 1103;
+  z-index: 1100;
   display: flex;
   width: 46px;
   height: 46px;
@@ -931,7 +931,7 @@ body.nav-open { overflow: hidden; }
   position: fixed;
   top: 22px;
   left: 22px;
-  z-index: 1103;
+  z-index: 1100;
   display: flex;
   width: 46px;
   height: 46px;
